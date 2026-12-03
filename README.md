@@ -16,3 +16,4 @@ NeuroEval: Benchmarking AI Agents on Neuroscience Data Analysis.
 
 ## Progress
 - [x] Day 1: Create my first GitHub repository.
+- [x] Day 2: Learned Git clone, commit, push, and pull.
