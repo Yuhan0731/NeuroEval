@@ -1,19 +1,52 @@
-# Neuro AI Learning
+# NeuroEval
 
-My journey into AI for Science, scientific agents, and biological AI evaluation.
+Benchmarking AI agents on neuroscience data analysis and scientific reasoning.
 
-## Background
-Biomedical Engineering PhD researcher with experience in neuroscience, pharmacology, and quantitative modeling.
+## Overview
 
-## Learning Goals
-- Learn Git, GitHub, and modern AI development tools.
-- Build a simple scientific AI agent.
-- Design a neuroscience benchmarking framework.
-- Develop a reproducible AI4S portfolio project.
+NeuroEval is a Python-based project exploring how large language models can integrate with deterministic scientific tools to analyze and interpret neuroscience experimental data.
 
-## Project
-NeuroEval: Benchmarking AI Agents on Neuroscience Data Analysis.
+The project focuses on scientific accuracy, statistical reasoning, reproducibility, and evaluation of AI-generated conclusions.
 
-## Progress
-- [x] Day 1: Create my first GitHub repository.
-- [x] Day 2: Learned Git clone, commit, push, and pull.
+## Current Features
+
+- CSV-based experimental data input
+- Reusable LTP analysis functions
+- Experimental data validation
+- OpenAI LLM API integration
+- Automated scientific interpretation
+- Structured JSON output
+- Token usage and latency tracking
+- Command-line interface
+
+## Installation
+
+Clone the repository and create the Conda environment:
+
+```bash
+conda env create -f environment.yml
+conda activate neuroeval
+```
+
+Create a local `.env` file based on `.env.example` and configure your OpenAI API key.
+
+## Usage
+
+Run the scientific analysis workflow:
+
+```bash
+python src/scientific_workflow.py data/ltp_sample.csv
+```
+
+Results are saved as JSON files in the `outputs/` directory.
+
+## Development Roadmap
+
+- [x] Week 1: Python development and LLM fundamentals
+- [ ] Week 2: Tool calling and AI agent development
+- [ ] Week 3: Scientific benchmarking and evaluation
+- [ ] Week 4: Model comparison and project integration
+
+## Data
+
+The current experimental datasets are synthetic and intended for educational and benchmarking purposes.
