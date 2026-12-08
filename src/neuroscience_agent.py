@@ -29,19 +29,40 @@ INSTRUCTIONS = (
     "Distinguish statistical significance from biological importance."
 )
 
+def serialize_history(messages: list) -> list:
+    """Convert conversation history into JSON-compatible objects."""
 
-def run_agent(question: str) -> dict:
+    history = []
+
+    for item in messages:
+
+        if isinstance(item, dict):
+            history.append(item)
+        else:
+            history.append(
+                item.model_dump(
+                    mode="json",
+                    exclude_none=True
+                )
+            )
+
+    return history
+
+def run_agent(
+    question: str,
+    history: list | None = None
+) -> dict:
     """Run a bounded multi-step neuroscience agent."""
 
     load_dotenv()
     client = OpenAI()
 
-    messages = [
-        {
-            "role": "user",
-            "content": question
-        }
-    ]
+    messages = list(history) if history is not None else []
+
+    messages.append({
+        "role": "user",
+        "content": question
+    })
 
     trace = []
 
@@ -87,7 +108,7 @@ def run_agent(question: str) -> dict:
         if not tool_calls:
 
             report = parse_report(response)
-
+            messages.extend(response.output)
             elapsed = time.perf_counter() - start_time
 
             return {
@@ -96,6 +117,7 @@ def run_agent(question: str) -> dict:
                 "model": response.model,
                 "report": report,
                 "trace": trace,
+                "history": serialize_history(messages),
                 "metrics": {
                     "api_calls": iteration,
                     "tool_calls": total_tool_calls,
@@ -155,6 +177,7 @@ def run_agent(question: str) -> dict:
         "model": response.model,
         "report": None,
         "trace": trace,
+        "history": serialize_history(messages),
         "metrics": {
             "api_calls": MAX_ITERATIONS,
             "tool_calls": total_tool_calls,
