@@ -3,7 +3,7 @@ from typing import Literal
 from mcp.server.fastmcp import FastMCP
 
 from scientific_tools import execute_tool
-
+from retriever import search_knowledge as retrieve_documents
 
 mcp = FastMCP("NeuroEval Neuroscience Server")
 
@@ -71,6 +71,38 @@ def list_datasets() -> dict:
             }
         ]
     }
+
+
+@mcp.tool()
+def search_knowledge(query: str) -> dict:
+    """Search the neuroscience knowledge base for relevant documents.
+
+    Use this tool for questions requiring reference material about
+    hippocampal LTP, norepinephrine, Alzheimer's disease pathology,
+    or statistical analysis.
+
+    Returns relevant text chunks, source identifiers, and
+    cosine similarity scores.
+    """
+
+    try:
+
+        results = retrieve_documents(
+            query,
+            top_k=3
+        )
+
+        return {
+            "query": query,
+            "results": results
+        }
+
+    except (ValueError, OSError) as error:
+
+        return {
+            "error": str(error)
+        }
+
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
