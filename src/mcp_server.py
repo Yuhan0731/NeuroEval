@@ -4,7 +4,7 @@ from mcp.server.fastmcp import FastMCP
 
 from scientific_tools import execute_tool
 from retriever import search_knowledge as retrieve_documents
-
+from skill_loader import load_skill as read_skill
 mcp = FastMCP("NeuroEval Neuroscience Server")
 
 
@@ -99,6 +99,24 @@ def search_knowledge(query: str) -> dict:
 
     except (ValueError, OSError) as error:
 
+        return {
+            "error": str(error)
+        }
+
+
+@mcp.tool()
+def load_skill(name: str) -> dict:
+    """Load the full instructions of an available agent skill.
+
+    Use this tool when an available skill matches the user's
+    requested task. The skill provides a reusable professional
+    workflow and guidance for using scientific tools.
+    """
+
+    try:
+        return read_skill(name)
+
+    except (ValueError, OSError) as error:
         return {
             "error": str(error)
         }
