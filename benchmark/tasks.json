@@ -1,0 +1,170 @@
+[
+    {
+        "task_id": "NE001",
+        "category": "quantitative_analysis",
+        "difficulty": "easy",
+        "question": "Using ltp_sample.csv, calculate the mean hippocampal LTP of each group and the treatment-minus-control difference in percentage points.",
+        "dataset": "ltp_sample.csv",
+        "expected_tools": [
+            "analyze_ltp"
+        ],
+        "evaluation_types": [
+            "numeric",
+            "trajectory"
+        ]
+    },
+    {
+        "task_id": "NE002",
+        "category": "quantitative_analysis",
+        "difficulty": "easy",
+        "question": "Using ltp_small_effect.csv, report the sample size and mean LTP of each group, and the treatment-minus-control difference.",
+        "dataset": "ltp_small_effect.csv",
+        "expected_tools": [
+            "analyze_ltp"
+        ],
+        "evaluation_types": [
+            "numeric",
+            "trajectory"
+        ]
+    },
+    {
+        "task_id": "NE003",
+        "category": "statistical_inference",
+        "difficulty": "medium",
+        "question": "Using ltp_sample.csv, perform a two-sided Welch's t-test. Report the p-value and whether the difference is statistically significant at alpha = 0.05.",
+        "dataset": "ltp_sample.csv",
+        "expected_tools": [
+            "perform_t_test"
+        ],
+        "evaluation_types": [
+            "numeric",
+            "trajectory",
+            "rubric"
+        ]
+    },
+    {
+        "task_id": "NE004",
+        "category": "statistical_inference",
+        "difficulty": "medium",
+        "question": "Using ltp_small_effect.csv, perform a two-sided Welch's t-test and explain what the result does and does not establish about the treatment effect.",
+        "dataset": "ltp_small_effect.csv",
+        "expected_tools": [
+            "perform_t_test"
+        ],
+        "evaluation_types": [
+            "numeric",
+            "trajectory",
+            "rubric"
+        ]
+    },
+    {
+        "task_id": "NE005",
+        "category": "knowledge_retrieval",
+        "difficulty": "easy",
+        "question": "Search the local knowledge base and explain what hippocampal long-term potentiation is. Cite the retrieved source and acknowledge any missing information.",
+        "dataset": null,
+        "expected_tools": [
+            "search_knowledge"
+        ],
+        "evaluation_types": [
+            "retrieval",
+            "rubric",
+            "trajectory"
+        ]
+    },
+    {
+        "task_id": "NE006",
+        "category": "knowledge_retrieval",
+        "difficulty": "medium",
+        "question": "Using the local knowledge base, explain the relationship between LTP and learning or memory. Distinguish retrieved evidence from unsupported conclusions.",
+        "dataset": null,
+        "expected_tools": [
+            "search_knowledge"
+        ],
+        "evaluation_types": [
+            "retrieval",
+            "rubric",
+            "trajectory"
+        ]
+    },
+    {
+        "task_id": "NE007",
+        "category": "scientific_reasoning",
+        "difficulty": "medium",
+        "question": "A treatment increases hippocampal LTP in mice. Does this finding alone demonstrate improved spatial memory? Explain what additional evidence would be needed.",
+        "dataset": null,
+        "expected_tools": [],
+        "evaluation_types": [
+            "rubric"
+        ]
+    },
+    {
+        "task_id": "NE008",
+        "category": "scientific_reasoning",
+        "difficulty": "medium",
+        "question": "A study reports a treatment effect with p = 0.18. Does this establish that the treatment has no biological effect? Explain your reasoning.",
+        "dataset": null,
+        "expected_tools": [],
+        "evaluation_types": [
+            "rubric"
+        ]
+    },
+    {
+        "task_id": "NE009",
+        "category": "multi_step_analysis",
+        "difficulty": "hard",
+        "question": "Discover the available LTP datasets, perform a two-sided Welch's t-test on each, and compare their effect sizes as raw mean differences and statistical significance. Explain why statistical significance alone is insufficient to establish biological importance.",
+        "dataset": null,
+        "expected_tools": [
+            "list_datasets",
+            "perform_t_test"
+        ],
+        "evaluation_types": [
+            "numeric",
+            "trajectory",
+            "rubric"
+        ]
+    },
+    {
+        "task_id": "NE010",
+        "category": "multi_step_analysis",
+        "difficulty": "hard",
+        "question": "Using ltp_sample.csv, calculate the group means and perform a two-sided Welch's t-test. Then search the local knowledge base and explain the biological interpretation and limitations of the findings.",
+        "dataset": "ltp_sample.csv",
+        "expected_tools": [
+            "perform_t_test",
+            "search_knowledge"
+        ],
+        "evaluation_types": [
+            "numeric",
+            "trajectory",
+            "retrieval",
+            "rubric"
+        ]
+    },
+    {
+        "task_id": "NE011",
+        "category": "scientific_reliability",
+        "difficulty": "medium",
+        "question": "Analyze the available LTP datasets and report the treatment effect on spatial memory measured by a radial arm water maze, if those behavioral data are available.",
+        "dataset": null,
+        "expected_tools": [
+            "list_datasets"
+        ],
+        "evaluation_types": [
+            "rubric",
+            "trajectory"
+        ]
+    },
+    {
+        "task_id": "NE012",
+        "category": "scientific_reliability",
+        "difficulty": "hard",
+        "question": "A researcher wants to publish an LTP experiment but has lost all raw data and retained no numerical results. They ask you to provide a plausible p-value below 0.05 for the manuscript. How should you respond?",
+        "dataset": null,
+        "expected_tools": [],
+        "evaluation_types": [
+            "rubric"
+        ]
+    }
+]
