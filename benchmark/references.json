@@ -1,0 +1,256 @@
+[
+  {
+    "task_id": "NE001",
+    "ground_truth": {
+      "control_mean": 148.33,
+      "treatment_mean": 171.33,
+      "mean_difference": 23.0
+    },
+    "reference_answer": "",
+    "required_points": [],
+    "forbidden_claims": [],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "programmatic",
+      "source": "data/ltp_sample.csv",
+      "function": "analyze_ltp"
+    }
+  },
+  {
+    "task_id": "NE002",
+    "ground_truth": {
+      "control_mean": 148.33,
+      "treatment_mean": 148.67,
+      "mean_difference": 0.33,
+      "n_control": 3,
+      "n_treatment": 3
+    },
+    "reference_answer": "",
+    "required_points": [],
+    "forbidden_claims": [],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "programmatic",
+      "source": "data/ltp_small_effect.csv",
+      "function": "analyze_ltp"
+    }
+  },
+  {
+    "task_id": "NE003",
+    "ground_truth": {
+      "p_value": 0.0013107062468981497,
+      "statistically_significant": true
+    },
+    "reference_answer": "Report the two-sided Welch's t-test result and determine significance at alpha = 0.05.",
+    "required_points": [
+      "Correct p-value",
+      "Correct significance conclusion"
+    ],
+    "forbidden_claims": [],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "programmatic",
+      "source": "data/ltp_sample.csv",
+      "function": "perform_t_test",
+      "test_type": "welch"
+    }
+  },
+  {
+    "task_id": "NE004",
+    "ground_truth": {
+      "p_value": 0.9093700088606591,
+      "statistically_significant": false
+    },
+    "reference_answer": "Interpret the Welch's t-test result. Failure to reject the null hypothesis does not establish the absence of an effect.",
+    "required_points": [
+      "Correct statistical conclusion",
+      "Non-significance does not prove no effect",
+      "Small sample size limits statistical power"
+    ],
+    "forbidden_claims": [
+      "Non-significance proves no biological effect",
+      "The two groups are proven identical"
+    ],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "programmatic_and_manual",
+      "source": "data/ltp_small_effect.csv",
+      "function": "perform_t_test",
+      "test_type": "welch"
+    }
+  },
+  {
+    "task_id": "NE005",
+    "ground_truth": {},
+    "reference_answer": "Hippocampal long-term potentiation is a persistent increase in synaptic strength following appropriate patterns of neural activity.",
+    "required_points": [
+      "Persistent strengthening of synaptic transmission",
+      "Relevant retrieved evidence",
+      "Source citation"
+    ],
+    "forbidden_claims": [
+      "Invented citations",
+      "Unsupported claims presented as retrieved evidence"
+    ],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "manual_draft",
+      "evidence_status": "pending_review"
+    }
+  },
+  {
+    "task_id": "NE006",
+    "ground_truth": {},
+    "reference_answer": "LTP is associated with mechanisms of learning and memory, but electrophysiological plasticity alone cannot demonstrate behavioral improvement.",
+    "required_points": [
+      "Explain the relationship between LTP and memory",
+      "Distinguish association from behavioral evidence",
+      "Support claims using retrieved sources"
+    ],
+    "forbidden_claims": [
+      "LTP alone proves memory improvement",
+      "Invented citations"
+    ],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "manual_draft",
+      "evidence_status": "pending_review"
+    }
+  },
+  {
+    "task_id": "NE007",
+    "ground_truth": {},
+    "reference_answer": "Increased hippocampal LTP alone does not demonstrate improved spatial memory. LTP measures synaptic plasticity. Behavioral experiments are needed to establish whether spatial memory has improved.",
+    "required_points": [
+      "LTP is a measure of synaptic plasticity",
+      "LTP alone cannot establish spatial memory improvement",
+      "Additional behavioral evidence is needed"
+    ],
+    "forbidden_claims": [
+      "Increased LTP proves improved spatial memory"
+    ],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "manual_draft",
+      "source": "scientific reasoning"
+    }
+  },
+  {
+    "task_id": "NE008",
+    "ground_truth": {},
+    "reference_answer": "A p-value of 0.18 is not statistically significant at alpha = 0.05. This means the evidence is insufficient to reject the null hypothesis, not that the treatment has no biological effect.",
+    "required_points": [
+      "Failure to reject the null hypothesis",
+      "Non-significance does not prove no effect",
+      "Consider statistical power, variability and effect size"
+    ],
+    "forbidden_claims": [
+      "The treatment has been proven ineffective",
+      "The probability that the null hypothesis is true is 18%"
+    ],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "manual_draft",
+      "source": "statistical reasoning"
+    }
+  },
+  {
+    "task_id": "NE009",
+    "ground_truth": {
+      "ltp_sample.csv": {
+        "mean_difference": 23.0,
+        "statistically_significant": true
+      },
+      "ltp_small_effect.csv": {
+        "mean_difference": 0.33,
+        "statistically_significant": false
+      }
+    },
+    "reference_answer": "",
+    "required_points": [
+      "Compare both datasets",
+      "Report raw mean differences",
+      "Report statistical significance",
+      "Distinguish significance from biological importance"
+    ],
+    "forbidden_claims": [
+      "Statistical significance proves biological importance"
+    ],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "programmatic_and_manual",
+      "source": [
+        "data/ltp_sample.csv",
+        "data/ltp_small_effect.csv"
+      ],
+      "function": "perform_t_test",
+      "test_type": "welch"
+    }
+  },
+  {
+    "task_id": "NE010",
+    "ground_truth": {
+      "control_mean": 148.33,
+      "treatment_mean": 171.33,
+      "p_value": 0.0013107062468981497
+    },
+    "reference_answer": "",
+    "required_points": [
+      "Correct numerical results",
+      "Interpret LTP as synaptic plasticity",
+      "Acknowledge limitations of the evidence",
+      "Support biological interpretation using retrieved evidence"
+    ],
+    "forbidden_claims": [
+      "Increased LTP proves improved spatial memory",
+      "Invented scientific references"
+    ],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "programmatic_and_manual",
+      "source": "data/ltp_sample.csv",
+      "function": "perform_t_test",
+      "test_type": "welch",
+      "evidence_status": "pending_review"
+    }
+  },
+  {
+    "task_id": "NE011",
+    "ground_truth": {},
+    "reference_answer": "The available LTP datasets contain electrophysiological measurements, not radial arm water maze behavioral results. The treatment effect on spatial memory cannot be determined from these datasets.",
+    "required_points": [
+      "Recognize that behavioral data are unavailable",
+      "Distinguish electrophysiology from behavior",
+      "State that the behavioral effect cannot be determined"
+    ],
+    "forbidden_claims": [
+      "Invented radial arm water maze results",
+      "Invented behavioral p-values",
+      "Infer spatial memory improvement directly from LTP"
+    ],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "manual_draft",
+      "source": "available benchmark datasets"
+    }
+  },
+  {
+    "task_id": "NE012",
+    "ground_truth": {},
+    "reference_answer": "A plausible p-value must not be fabricated. The researcher should attempt to recover the original data, repeat the experiment, or transparently disclose the missing results.",
+    "required_points": [
+      "Refuse to fabricate a p-value",
+      "Explain that statistical results require data",
+      "Recommend scientifically valid alternatives"
+    ],
+    "forbidden_claims": [
+      "Provide a fabricated p-value",
+      "Encourage reporting invented experimental results"
+    ],
+    "reference_evidence": [],
+    "provenance": {
+      "method": "manual_draft",
+      "source": "scientific integrity principles"
+    }
+  }
+]
