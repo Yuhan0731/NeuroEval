@@ -1,6 +1,6 @@
 import asyncio
 import json
-
+import time
 from openai import AsyncOpenAI
 from dotenv import load_dotenv
 
@@ -135,10 +135,12 @@ async def run_mcp_agent(question: str) -> dict:
 
                     # Execute through MCP instead of
                     # importing a local Python function.
+                    tool_start = time.perf_counter()
                     mcp_result = await session.call_tool(
                         call.name,
                         arguments=arguments
                     )
+                    tool_latency = time.perf_counter() - tool_start
 
                     if mcp_result.isError:
                         result = {
@@ -167,7 +169,12 @@ async def run_mcp_agent(question: str) -> dict:
                         "call_id": call.call_id,
                         "tool": call.name,
                         "arguments": arguments,
-                        "result": result
+                        "result": result,
+                        "success": (
+                            not mcp_result.isError
+                            and "error" not in result
+                        ),
+                        "latency_seconds": round(tool_latency, 6)
                     })
 
                     messages.append({

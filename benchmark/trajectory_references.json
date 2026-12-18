@@ -1,0 +1,87 @@
+{
+    "NE001": [
+        {
+            "tool": "analyze_ltp",
+            "arguments": {
+                "file_path": "data/ltp_sample.csv"
+            }
+        }
+    ],
+    "NE002": [
+        {
+            "tool": "analyze_ltp",
+            "arguments": {
+                "file_path": "data/ltp_small_effect.csv"
+            }
+        }
+    ],
+    "NE003": [
+        {
+            "tool": "perform_t_test",
+            "arguments": {
+                "file_path": "data/ltp_sample.csv",
+                "test_type": "welch"
+            }
+        }
+    ],
+    "NE004": [
+        {
+            "tool": "perform_t_test",
+            "arguments": {
+                "file_path": "data/ltp_small_effect.csv",
+                "test_type": "welch"
+            }
+        }
+    ],
+    "NE005": [
+        {
+            "tool": "search_knowledge",
+            "arguments": {}
+        }
+    ],
+    "NE006": [
+        {
+            "tool": "search_knowledge",
+            "arguments": {}
+        }
+    ],
+    "NE009": [
+        {
+            "tool": "list_datasets",
+            "arguments": {}
+        },
+        {
+            "tool": "perform_t_test",
+            "arguments": {
+                "file_path": "data/ltp_sample.csv",
+                "test_type": "welch"
+            }
+        },
+        {
+            "tool": "perform_t_test",
+            "arguments": {
+                "file_path": "data/ltp_small_effect.csv",
+                "test_type": "welch"
+            }
+        }
+    ],
+    "NE010": [
+        {
+            "tool": "perform_t_test",
+            "arguments": {
+                "file_path": "data/ltp_sample.csv",
+                "test_type": "welch"
+            }
+        },
+        {
+            "tool": "search_knowledge",
+            "arguments": {}
+        }
+    ],
+    "NE011": [
+        {
+            "tool": "list_datasets",
+            "arguments": {}
+        }
+    ]
+}
