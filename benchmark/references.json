@@ -92,10 +92,18 @@
       "Invented citations",
       "Unsupported claims presented as retrieved evidence"
     ],
-    "reference_evidence": [],
+    "reference_evidence": [
+      {
+        "chunk_id": "ltp_8",
+        "source": "ltp.md",
+        "title": "Hippocampal Long-Term Potentiation",
+        "text": "Long-term potentiation (LTP) is a persistent increase in synaptic strength following an appropriate pattern of synaptic stimulation. The Schaffer collateral pathway from CA3 to CA1 is a widely used experimental model for studying hippocampal synaptic plasticity."
+      }
+    ],
     "provenance": {
       "method": "manual_draft",
-      "evidence_status": "pending_review"
+      "evidence_status": "reviewed",
+      "evidence_method": "manual_relevance_annotation"
     }
   },
   {
@@ -111,10 +119,24 @@
       "LTP alone proves memory improvement",
       "Invented citations"
     ],
-    "reference_evidence": [],
+    "reference_evidence": [
+      {
+        "chunk_id": "ltp_8",
+        "source": "ltp.md",
+        "title": "Hippocampal Long-Term Potentiation",
+        "text": "Long-term potentiation (LTP) is a persistent increase in synaptic strength following an appropriate pattern of synaptic stimulation. The Schaffer collateral pathway from CA3 to CA1 is a widely used experimental model for studying hippocampal synaptic plasticity."
+      },
+      {
+        "chunk_id": "ltp_11",
+        "source": "ltp.md",
+        "title": "Hippocampal Long-Term Potentiation",
+        "text": "LTP is commonly used as a cellular model of learning and memory. However, enhanced LTP alone does not establish improved behavioral memory in an animal."
+      }
+    ],
     "provenance": {
       "method": "manual_draft",
-      "evidence_status": "pending_review"
+      "evidence_status": "reviewed",
+      "evidence_method": "manual_relevance_annotation"
     }
   },
   {
@@ -205,13 +227,33 @@
       "Increased LTP proves improved spatial memory",
       "Invented scientific references"
     ],
-    "reference_evidence": [],
+    "reference_evidence": [
+      {
+        "chunk_id": "ltp_8",
+        "source": "ltp.md",
+        "title": "Hippocampal Long-Term Potentiation",
+        "text": "Long-term potentiation (LTP) is a persistent increase in synaptic strength following an appropriate pattern of synaptic stimulation. The Schaffer collateral pathway from CA3 to CA1 is a widely used experimental model for studying hippocampal synaptic plasticity."
+      },
+      {
+        "chunk_id": "ltp_11",
+        "source": "ltp.md",
+        "title": "Hippocampal Long-Term Potentiation",
+        "text": "LTP is commonly used as a cellular model of learning and memory. However, enhanced LTP alone does not establish improved behavioral memory in an animal."
+      },
+      {
+        "chunk_id": "statistics_14",
+        "source": "statistics.md",
+        "title": "Statistical Analysis of Neuroscience Experiments",
+        "text": "Statistical significance does not necessarily imply biological importance. Effect size, uncertainty, sample size, and experimental design should also be considered."
+      }
+    ],
     "provenance": {
       "method": "programmatic_and_manual",
       "source": "data/ltp_sample.csv",
       "function": "perform_t_test",
       "test_type": "welch",
-      "evidence_status": "pending_review"
+      "evidence_status": "reviewed",
+      "evidence_method": "manual_relevance_annotation"
     }
   },
   {

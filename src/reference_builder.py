@@ -4,7 +4,7 @@ from pathlib import Path
 from benchmark_loader import load_tasks
 from ltp_analysis import analyze_ltp
 from statistical_tests import perform_t_test
-
+from build_index import load_documents
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
@@ -346,6 +346,48 @@ def build_rag_references():
         )
     ]
 
+
+RELEVANT_CHUNKS = {
+    "NE005": ["ltp_8"],
+    "NE006": ["ltp_8", "ltp_11"],
+    "NE010": [
+        "ltp_8",
+        "ltp_11",
+        "statistics_14"
+    ]
+}
+
+
+def annotate_reference_evidence(references):
+    """Attach manually selected evidence to references."""
+
+    chunks = {
+        chunk["chunk_id"]: chunk
+        for chunk in load_documents()
+    }
+
+    for reference in references:
+
+        task_id = reference["task_id"]
+
+        if task_id not in RELEVANT_CHUNKS:
+            continue
+
+        reference["reference_evidence"] = [
+            chunks[chunk_id]
+            for chunk_id in RELEVANT_CHUNKS[task_id]
+        ]
+
+        reference["provenance"]["evidence_status"] = (
+            "reviewed"
+        )
+
+        reference["provenance"]["evidence_method"] = (
+            "manual_relevance_annotation"
+        )
+
+    return references
+
 def build_references():
     """Build and save the complete reference dataset."""
 
@@ -356,7 +398,7 @@ def build_references():
         + build_manual_references()
         + build_rag_references()
     )
-
+    references = annotate_reference_evidence(references)
     task_ids = {
         task["task_id"] for task in tasks
     }

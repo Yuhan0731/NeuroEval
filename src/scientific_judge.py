@@ -15,7 +15,7 @@ JUDGE_MODEL = os.getenv(
     "gpt-5.4-mini"
 )
 
-JUDGE_PROMPT_VERSION = "v0.1"
+JUDGE_PROMPT_VERSION = "v0.2"
 
 JUDGE_INSTRUCTIONS = """
 You are a rigorous scientific evaluator specializing in
@@ -59,6 +59,11 @@ Rules:
     answer. Do not infer unobserved tool calls or intentions.
 
 12. Do not calculate the final aggregate score.
+
+For evidence-dependent criteria, use the supplied
+retrieved_evidence to verify evidence use and citations.
+Do not assume that the candidate retrieved evidence
+merely because its scientific answer is correct.
 """
 
 
@@ -156,12 +161,12 @@ def build_judge_input(task, reference, candidate_answer):
         ]
     }
 
-
 def judge_answer(
     task,
     reference,
     candidate_answer,
-    model=JUDGE_MODEL
+    model=JUDGE_MODEL,
+    retrieved_evidence=None
 ):
     """Evaluate a scientific answer using an LLM judge."""
 
@@ -199,6 +204,20 @@ def judge_answer(
         candidate_answer
     )
 
+    if (
+        "retrieval" in task["evaluation_types"]
+        and retrieved_evidence is None
+    ):
+        return {
+            "status": "pending_actual_evidence",
+            "score": None,
+            "passed": None
+        }
+
+    payload["retrieved_evidence"] = (
+        retrieved_evidence or []
+    )
+    
     start_time = time.perf_counter()
 
     response = client.responses.create(

@@ -4,6 +4,7 @@ import time
 from openai import AsyncOpenAI
 from dotenv import load_dotenv
 
+from tool_result_utils import unwrap_tool_result
 from mcp import ClientSession
 from mcp.client.stdio import stdio_client
 from skill_loader import discover_skills
@@ -164,6 +165,7 @@ async def run_mcp_agent(question: str) -> dict:
                     print("[Result]")
                     print(json.dumps(result, indent=2))
 
+                    result = unwrap_tool_result(result)
                     trace.append({
                         "iteration": iteration,
                         "call_id": call.call_id,
