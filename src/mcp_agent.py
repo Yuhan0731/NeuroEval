@@ -48,6 +48,14 @@ async def run_mcp_agent(question: str) -> dict:
 
     trace = []
 
+    start_time = time.perf_counter()
+
+    total_input_tokens = 0
+    total_output_tokens = 0
+
+    returned_model = None
+    usage_complete = True
+
     available_skills = discover_skills()
 
     skill_catalog = json.dumps(
@@ -105,6 +113,37 @@ async def run_mcp_agent(question: str) -> dict:
                     max_output_tokens=2000
                 )
 
+                returned_model = response.model
+
+                if response.usage is not None:
+
+                    total_input_tokens += response.usage.input_tokens
+
+                    total_output_tokens += response.usage.output_tokens
+
+                else:
+
+                    usage_complete = False
+
+                def build_metrics(api_calls):
+
+                    return {
+                        "requested_model": MODEL,
+                        "returned_model": returned_model,
+                        "api_calls": api_calls,
+                        "tool_calls": len(trace),
+                        "input_tokens": total_input_tokens,
+                        "output_tokens": total_output_tokens,
+                        "total_tokens": (
+                            total_input_tokens + total_output_tokens
+                        ),
+                        "usage_complete": usage_complete,
+                        "latency_seconds": round(
+                            time.perf_counter() - start_time,
+                            3
+                        )
+                    }
+
                 if response.status != "completed":
                     raise RuntimeError(
                         f"Response not completed: "
@@ -122,7 +161,8 @@ async def run_mcp_agent(question: str) -> dict:
                         "status": "completed",
                         "report": parse_report(response),
                         "trace": trace,
-                        "api_calls": iteration
+                        "api_calls": iteration,
+                        "metrics": build_metrics(iteration)
                     }
 
                 messages.extend(response.output)
@@ -189,7 +229,8 @@ async def run_mcp_agent(question: str) -> dict:
         "status": "max_iterations_reached",
         "report": None,
         "trace": trace,
-        "api_calls": MAX_ITERATIONS
+        "api_calls": MAX_ITERATIONS,
+        "metrics": build_metrics(MAX_ITERATIONS)
     }
 
 

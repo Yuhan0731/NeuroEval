@@ -29,6 +29,25 @@ INSTRUCTIONS = (
     "Distinguish statistical significance from biological importance."
 )
 
+INSTRUCTIONS += (
+    "\n\nIn the final scientific report, include "
+    "one dataset_results entry for each analyzed dataset. "
+    "Use the dataset filename as its identifier. "
+    "Report treatment-minus-control mean differences "
+    "in the original measurement units, including "
+    "percentage points for percentage-of-baseline LTP. "
+    "Use null for unavailable or uncalculated values. "
+    "Never invent missing numerical results. "
+    "Do not perform additional statistical tests merely "
+    "to populate optional numerical values. "
+    "Use an empty dataset_results list when no dataset "
+    "was analyzed. "
+    "Use mixed_results when completed significance "
+    "tests have different significance outcomes. "
+    "Ensure structured numerical results agree with "
+    "the narrative report."
+)
+
 def serialize_history(messages: list) -> list:
     """Convert conversation history into JSON-compatible objects."""
 

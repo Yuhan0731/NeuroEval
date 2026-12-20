@@ -4,6 +4,7 @@ from openai import OpenAI
 from dotenv import load_dotenv
 
 
+
 REPORT_FORMAT = {
     "type": "json_schema",
     "name": "scientific_report",
@@ -14,11 +15,55 @@ REPORT_FORMAT = {
             "summary": {
                 "type": "string"
             },
+            "dataset_results": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "dataset": {
+                            "type": "string"
+                        },
+                        "control_mean": {
+                            "type": ["number", "null"]
+                        },
+                        "treatment_mean": {
+                            "type": ["number", "null"]
+                        },
+                        "mean_difference": {
+                            "type": ["number", "null"]
+                        },
+                        "n_control": {
+                            "type": ["integer", "null"]
+                        },
+                        "n_treatment": {
+                            "type": ["integer", "null"]
+                        },
+                        "p_value": {
+                            "type": ["number", "null"]
+                        },
+                        "statistically_significant": {
+                            "type": ["boolean", "null"]
+                        }
+                    },
+                    "required": [
+                        "dataset",
+                        "control_mean",
+                        "treatment_mean",
+                        "mean_difference",
+                        "n_control",
+                        "n_treatment",
+                        "p_value",
+                        "statistically_significant"
+                    ],
+                    "additionalProperties": False
+                }
+            },
             "statistical_conclusion": {
                 "type": "string",
                 "enum": [
                     "significant",
                     "not_significant",
+                    "mixed_results",
                     "insufficient_evidence",
                     "not_applicable"
                 ]
@@ -35,6 +80,7 @@ REPORT_FORMAT = {
         },
         "required": [
             "summary",
+            "dataset_results",
             "statistical_conclusion",
             "limitations",
             "conclusion"
@@ -42,6 +88,7 @@ REPORT_FORMAT = {
         "additionalProperties": False
     }
 }
+
 
 
 def main():
