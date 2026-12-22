@@ -32,6 +32,12 @@ from benchmark_summary import (
     export_summary_csv
 )
 
+from agent_config import (
+    CONFIGURATIONS,
+    get_config,
+    get_allowed_tools
+)
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 RUNS_DIR = (
@@ -156,7 +162,8 @@ def evaluate_task(
 async def run_task(
     task,
     reference,
-    trajectory_reference
+    trajectory_reference,
+    configuration="tools_rag_skills"
 ):
     """Run and evaluate one benchmark task."""
 
@@ -175,7 +182,8 @@ async def run_task(
     try:
 
         agent_result = await run_mcp_agent(
-            task["question"]
+            task["question"],
+            configuration=configuration
         )
 
         result["agent_result"] = agent_result
@@ -279,8 +287,10 @@ def file_sha256(path):
     ).hexdigest()
 
 
-def build_metadata(tasks):
-
+def build_metadata(
+    tasks,
+    configuration="tools_rag_skills"
+):
     tracked_files = [
         "benchmark/tasks.json",
         "benchmark/references.json",
@@ -296,7 +306,11 @@ def build_metadata(tasks):
         "judge_model": JUDGE_MODEL,
         "judge_prompt_version": JUDGE_PROMPT_VERSION,
         "max_iterations": MAX_ITERATIONS,
-        "configuration": "tools_rag_skills",
+        "configuration": configuration,
+        "capabilities": get_config(configuration),
+        "allowed_tools": get_allowed_tools(
+            get_config(configuration)
+        ),
         "task_ids": [
             t["task_id"] for t in tasks
         ],
@@ -308,9 +322,12 @@ def build_metadata(tasks):
     }
 
 
-async def run_benchmark(selected_ids=None):
+async def run_benchmark(
+    selected_ids=None,
+    configuration="tools_rag_skills"
+):
     """Run selected benchmark tasks and save results."""
-
+    get_config(configuration)
     tasks = load_tasks()
 
     if selected_ids:
@@ -341,14 +358,20 @@ async def run_benchmark(selected_ids=None):
         timezone.utc
     ).strftime("%Y%m%d_%H%M%S_%f")
 
-    run_dir = RUNS_DIR / f"run_{timestamp}"
+    run_dir = (
+        RUNS_DIR
+        / f"run_{timestamp}_{configuration}"
+    )
 
     run_dir.mkdir(
         parents=True,
         exist_ok=False
     )
 
-    metadata = build_metadata(tasks)
+    metadata = build_metadata(
+        tasks,
+        configuration=configuration
+    )
 
     metadata["run_id"] = run_dir.name
 
@@ -375,7 +398,8 @@ async def run_benchmark(selected_ids=None):
                 references[task_id],
                 trajectory_references.get(
                     task_id, []
-                )
+                ),
+                configuration=configuration
             )
 
         except Exception as error:
@@ -447,14 +471,22 @@ def main():
         help="Optional benchmark task IDs."
     )
 
+    parser.add_argument(
+        "-c",
+        "--configuration",
+        choices=list(CONFIGURATIONS),
+        default="tools_rag_skills",
+        help="Agent capability configuration."
+    )
+
     args = parser.parse_args()
 
     asyncio.run(
         run_benchmark(
-            selected_ids=args.task
+            selected_ids=args.task,
+            configuration=args.configuration
         )
     )
-
 
 if __name__ == "__main__":
     main()
