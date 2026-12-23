@@ -163,7 +163,8 @@ async def run_task(
     task,
     reference,
     trajectory_reference,
-    configuration="tools_rag_skills"
+    configuration="tools_rag_skills",
+    model=MODEL
 ):
     """Run and evaluate one benchmark task."""
 
@@ -183,7 +184,8 @@ async def run_task(
 
         agent_result = await run_mcp_agent(
             task["question"],
-            configuration=configuration
+            configuration=configuration,
+            model=model
         )
 
         result["agent_result"] = agent_result
@@ -289,7 +291,8 @@ def file_sha256(path):
 
 def build_metadata(
     tasks,
-    configuration="tools_rag_skills"
+    configuration="tools_rag_skills",
+    model=MODEL
 ):
     tracked_files = [
         "benchmark/tasks.json",
@@ -302,7 +305,7 @@ def build_metadata(
         "timestamp_utc": datetime.now(
             timezone.utc
         ).isoformat(),
-        "agent_model": MODEL,
+        "agent_model": model,
         "judge_model": JUDGE_MODEL,
         "judge_prompt_version": JUDGE_PROMPT_VERSION,
         "max_iterations": MAX_ITERATIONS,
@@ -324,7 +327,8 @@ def build_metadata(
 
 async def run_benchmark(
     selected_ids=None,
-    configuration="tools_rag_skills"
+    configuration="tools_rag_skills",
+    model=MODEL
 ):
     """Run selected benchmark tasks and save results."""
     get_config(configuration)
@@ -358,9 +362,11 @@ async def run_benchmark(
         timezone.utc
     ).strftime("%Y%m%d_%H%M%S_%f")
 
+    safe_model_name = model.replace("/", "_")
+
     run_dir = (
         RUNS_DIR
-        / f"run_{timestamp}_{configuration}"
+        / f"run_{timestamp}_{safe_model_name}_{configuration}"
     )
 
     run_dir.mkdir(
@@ -370,7 +376,8 @@ async def run_benchmark(
 
     metadata = build_metadata(
         tasks,
-        configuration=configuration
+        configuration=configuration,
+        model=model
     )
 
     metadata["run_id"] = run_dir.name
@@ -399,7 +406,8 @@ async def run_benchmark(
                 trajectory_references.get(
                     task_id, []
                 ),
-                configuration=configuration
+                configuration=configuration,
+                model=model
             )
 
         except Exception as error:
@@ -479,12 +487,20 @@ def main():
         help="Agent capability configuration."
     )
 
+    parser.add_argument(
+        "-m",
+        "--model",
+        default=MODEL,
+        help="Candidate LLM model name."
+    )
+
     args = parser.parse_args()
 
     asyncio.run(
         run_benchmark(
             selected_ids=args.task,
-            configuration=args.configuration
+            configuration=args.configuration,
+            model=args.model
         )
     )
 

@@ -152,7 +152,8 @@ async def configured_mcp_session(allowed_tools):
 
 async def run_mcp_agent(
     question: str,
-    configuration: str = "tools_rag_skills"
+    configuration: str = "tools_rag_skills",
+    model: str = MODEL
 ) -> dict:
 
     load_dotenv()
@@ -209,7 +210,7 @@ async def run_mcp_agent(
             )
 
             response = await client.responses.create(
-                model=MODEL,
+                model=model,
                 instructions=agent_instructions,
                 input=messages,
                 text={"format": REPORT_FORMAT},
@@ -232,7 +233,7 @@ async def run_mcp_agent(
             def build_metrics(api_calls):
 
                 return {
-                    "requested_model": MODEL,
+                    "requested_model": model,
                     "returned_model": returned_model,
                     "api_calls": api_calls,
                     "tool_calls": len(trace),
