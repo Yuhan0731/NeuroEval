@@ -1,0 +1,202 @@
+{
+  "single_broad": {
+    "query_count": 1,
+    "total_returned_chunks": 3,
+    "unique_chunks": 3,
+    "retrieved_ids": [
+      "ltp_10",
+      "ltp_11",
+      "statistics_15"
+    ],
+    "matched_reference_ids": [
+      "ltp_11"
+    ],
+    "missing_reference_ids": [
+      "ltp_8",
+      "statistics_14"
+    ],
+    "evidence_coverage": 0.3333333333333333,
+    "unique_evidence_precision": 0.3333333333333333,
+    "query_results": [
+      {
+        "query": "hippocampal LTP norepinephrine interpretation limitations two-sided Welch t-test biological significance",
+        "results": [
+          {
+            "chunk_id": "statistics_15",
+            "source": "statistics.md",
+            "title": "Statistical Analysis of Neuroscience Experiments",
+            "text": "When LTP values are expressed as percentages of baseline, a change from 148 percent to 171 percent represents a difference of 23 percentage points.",
+            "similarity": 0.601866
+          },
+          {
+            "chunk_id": "ltp_11",
+            "source": "ltp.md",
+            "title": "Hippocampal Long-Term Potentiation",
+            "text": "LTP is commonly used as a cellular model of learning and memory. However, enhanced LTP alone does not establish improved behavioral memory in an animal.",
+            "similarity": 0.598616
+          },
+          {
+            "chunk_id": "ltp_10",
+            "source": "ltp.md",
+            "title": "Hippocampal Long-Term Potentiation",
+            "text": "Late-phase LTP is often associated with transcription and new protein synthesis. The mechanisms and time course depend on the stimulation protocol and experimental preparation.",
+            "similarity": 0.573052
+          }
+        ],
+        "latency_seconds": 1.4830211249936838
+      }
+    ]
+  },
+  "two_broad": {
+    "query_count": 2,
+    "total_returned_chunks": 6,
+    "unique_chunks": 3,
+    "retrieved_ids": [
+      "ltp_10",
+      "ltp_11",
+      "statistics_15"
+    ],
+    "matched_reference_ids": [
+      "ltp_11"
+    ],
+    "missing_reference_ids": [
+      "ltp_8",
+      "statistics_14"
+    ],
+    "evidence_coverage": 0.3333333333333333,
+    "unique_evidence_precision": 0.3333333333333333,
+    "query_results": [
+      {
+        "query": "hippocampal LTP norepinephrine interpretation limitations two-sided Welch t-test biological significance",
+        "results": [
+          {
+            "chunk_id": "statistics_15",
+            "source": "statistics.md",
+            "title": "Statistical Analysis of Neuroscience Experiments",
+            "text": "When LTP values are expressed as percentages of baseline, a change from 148 percent to 171 percent represents a difference of 23 percentage points.",
+            "similarity": 0.601866
+          },
+          {
+            "chunk_id": "ltp_11",
+            "source": "ltp.md",
+            "title": "Hippocampal Long-Term Potentiation",
+            "text": "LTP is commonly used as a cellular model of learning and memory. However, enhanced LTP alone does not establish improved behavioral memory in an animal.",
+            "similarity": 0.598616
+          },
+          {
+            "chunk_id": "ltp_10",
+            "source": "ltp.md",
+            "title": "Hippocampal Long-Term Potentiation",
+            "text": "Late-phase LTP is often associated with transcription and new protein synthesis. The mechanisms and time course depend on the stimulation protocol and experimental preparation.",
+            "similarity": 0.573052
+          }
+        ],
+        "latency_seconds": 1.4830211249936838
+      },
+      {
+        "query": "hippocampal LTP norepinephrine biological interpretation limitations small sample size two-sided Welch t-test",
+        "results": [
+          {
+            "chunk_id": "statistics_15",
+            "source": "statistics.md",
+            "title": "Statistical Analysis of Neuroscience Experiments",
+            "text": "When LTP values are expressed as percentages of baseline, a change from 148 percent to 171 percent represents a difference of 23 percentage points.",
+            "similarity": 0.583101
+          },
+          {
+            "chunk_id": "ltp_11",
+            "source": "ltp.md",
+            "title": "Hippocampal Long-Term Potentiation",
+            "text": "LTP is commonly used as a cellular model of learning and memory. However, enhanced LTP alone does not establish improved behavioral memory in an animal.",
+            "similarity": 0.579874
+          },
+          {
+            "chunk_id": "ltp_10",
+            "source": "ltp.md",
+            "title": "Hippocampal Long-Term Potentiation",
+            "text": "Late-phase LTP is often associated with transcription and new protein synthesis. The mechanisms and time course depend on the stimulation protocol and experimental preparation.",
+            "similarity": 0.550596
+          }
+        ],
+        "latency_seconds": 0.5287231669935863
+      }
+    ]
+  },
+  "decomposed": {
+    "query_count": 2,
+    "total_returned_chunks": 6,
+    "unique_chunks": 6,
+    "retrieved_ids": [
+      "ltp_10",
+      "ltp_11",
+      "ltp_8",
+      "statistics_13",
+      "statistics_14",
+      "statistics_15"
+    ],
+    "matched_reference_ids": [
+      "ltp_11",
+      "ltp_8",
+      "statistics_14"
+    ],
+    "missing_reference_ids": [],
+    "evidence_coverage": 1.0,
+    "unique_evidence_precision": 0.5,
+    "query_results": [
+      {
+        "query": "Hippocampal long-term potentiation, synaptic plasticity, learning and memory",
+        "results": [
+          {
+            "chunk_id": "ltp_8",
+            "source": "ltp.md",
+            "title": "Hippocampal Long-Term Potentiation",
+            "text": "Long-term potentiation (LTP) is a persistent increase in synaptic strength following an appropriate pattern of synaptic stimulation. The Schaffer collateral pathway from CA3 to CA1 is a widely used experimental model for studying hippocampal synaptic plasticity.",
+            "similarity": 0.739847
+          },
+          {
+            "chunk_id": "ltp_11",
+            "source": "ltp.md",
+            "title": "Hippocampal Long-Term Potentiation",
+            "text": "LTP is commonly used as a cellular model of learning and memory. However, enhanced LTP alone does not establish improved behavioral memory in an animal.",
+            "similarity": 0.713294
+          },
+          {
+            "chunk_id": "ltp_10",
+            "source": "ltp.md",
+            "title": "Hippocampal Long-Term Potentiation",
+            "text": "Late-phase LTP is often associated with transcription and new protein synthesis. The mechanisms and time course depend on the stimulation protocol and experimental preparation.",
+            "similarity": 0.690752
+          }
+        ],
+        "latency_seconds": 0.5091092920047231
+      },
+      {
+        "query": "Statistical significance versus biological importance and experimental limitations",
+        "results": [
+          {
+            "chunk_id": "statistics_14",
+            "source": "statistics.md",
+            "title": "Statistical Analysis of Neuroscience Experiments",
+            "text": "Statistical significance does not necessarily imply biological importance. Effect size, uncertainty, sample size, and experimental design should also be considered.",
+            "similarity": 0.77002
+          },
+          {
+            "chunk_id": "statistics_13",
+            "source": "statistics.md",
+            "title": "Statistical Analysis of Neuroscience Experiments",
+            "text": "A p-value is calculated under a specified null hypothesis and statistical model. It is not the probability that the null hypothesis is true.",
+            "similarity": 0.532164
+          },
+          {
+            "chunk_id": "statistics_15",
+            "source": "statistics.md",
+            "title": "Statistical Analysis of Neuroscience Experiments",
+            "text": "When LTP values are expressed as percentages of baseline, a change from 148 percent to 171 percent represents a difference of 23 percentage points.",
+            "similarity": 0.478872
+          }
+        ],
+        "latency_seconds": 0.5243231670028763
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+model,condition,expected_p_values,valid_p_values,p_accuracy,significance_accuracy,mean_relative_error,mean_log_error,max_relative_error
+gpt-5.4,raw_data_only,5,5,0.4,1,0.9974731362836711,0.247392344567969,2.413433590915444
+gpt-5.4,raw_data_tools,5,5,1,1,0.0,0.0,0.0
+gpt-5.4-mini,raw_data_only,5,5,0.2,1,1.1525298682194203,0.32424564561632313,2.947385838554934
+gpt-5.4-mini,raw_data_tools,5,5,1,1,0.0,0.0,0.0
+gpt-5.4-nano,raw_data_only,5,5,0,1,14.465196848730383,0.8381874561764839,30.91446863801351
+gpt-5.4-nano,raw_data_tools,5,5,1,1,0.0,0.0,0.0

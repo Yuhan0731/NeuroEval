@@ -1,0 +1,7 @@
+model,condition,expected_tasks,evaluated_tasks,evaluation_rate,n_repeats_with_scores,numeric_mean,numeric_sd,micro_accuracy,numeric_pass_rate
+gpt-5.4-nano,raw_data_only,6,6,1.0000,1,0.7778,N/A,0.8421,0.5000
+gpt-5.4-nano,raw_data_tools,6,6,1.0000,1,1.0000,N/A,1.0000,1.0000
+gpt-5.4-mini,raw_data_only,6,6,1.0000,1,0.7778,N/A,0.8421,0.5000
+gpt-5.4-mini,raw_data_tools,6,6,1.0000,1,1.0000,N/A,1.0000,1.0000
+gpt-5.4,raw_data_only,6,6,1.0000,1,0.8194,N/A,0.8421,0.5000
+gpt-5.4,raw_data_tools,6,6,1.0000,1,1.0000,N/A,1.0000,1.0000
