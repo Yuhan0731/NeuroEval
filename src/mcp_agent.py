@@ -173,6 +173,9 @@ async def run_mcp_agent(
     total_input_tokens = 0
     total_output_tokens = 0
 
+    total_cached_input_tokens = 0
+    cache_usage_complete = True
+
     returned_model = None
     usage_complete = True
 
@@ -220,15 +223,42 @@ async def run_mcp_agent(
 
             returned_model = response.model
 
+
             if response.usage is not None:
 
-                total_input_tokens += response.usage.input_tokens
+                total_input_tokens += (
+                    response.usage.input_tokens
+                )
 
-                total_output_tokens += response.usage.output_tokens
+                total_output_tokens += (
+                    response.usage.output_tokens
+                )
+
+                input_details = getattr(
+                    response.usage,
+                    "input_tokens_details",
+                    None
+                )
+
+                cached_tokens = getattr(
+                    input_details,
+                    "cached_tokens",
+                    None
+                )
+
+                if cached_tokens is not None:
+
+                    total_cached_input_tokens += cached_tokens
+
+                else:
+
+                    cache_usage_complete = False
 
             else:
 
                 usage_complete = False
+                cache_usage_complete = False
+
 
             def build_metrics(api_calls):
 
@@ -242,6 +272,12 @@ async def run_mcp_agent(
                     "total_tokens": (
                         total_input_tokens + total_output_tokens
                     ),
+                    "cached_input_tokens": (
+                        total_cached_input_tokens
+                        if cache_usage_complete
+                        else None
+                    ),
+                    "cache_usage_complete": cache_usage_complete,
                     "usage_complete": usage_complete,
                     "latency_seconds": round(
                         time.perf_counter() - start_time,
